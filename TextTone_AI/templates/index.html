@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6ff">
+  <title>TextTone AI — Say it your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">t</span><span>texttone<span class="brand-ai">.ai</span></span></a>
+      <div class="section-kicker">YOUR PERSONAL WRITING STUDIO</div>
+      <h1 id="authHeading">Welcome back.</h1>
+      <p id="authSubtitle">Sign in to continue finding your words.</p>
+      <form id="authForm">
+        <label id="nameField" class="auth-field hidden">Your name<input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+        <label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="auth-field">Password<input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></label>
+        <button class="primary-btn auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch" id="authSwitchText">New to TextTone? <button type="button" id="authSwitch">Create an account</button></p>
+      <p class="auth-message" id="authMessage" role="status"></p>
+      <p class="auth-footnote">Your writing history and favourites are private to your account.</p>
+    </div>
+  </section>
+  <div id="appShell" class="hidden">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">t</span><span>texttone<span class="brand-ai">.ai</span></span></a>
+    <nav class="nav-links">
+      <a href="#studio" class="active">Studio</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+      <span class="user-email" id="userEmail"></span><button class="history-btn" id="historyOpen">◷ <span>History</span></button><button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="how">
+      <div class="eyebrow"><span class="sparkle">✦</span> YOUR WORDS, WITH A LITTLE MORE MAGIC</div>
+      <h1>Say it your way.<br><span>Mean it beautifully.</span></h1>
+      <p class="hero-copy">The right words make all the difference. Transform your message into the tone you want — while keeping what you really mean.</p>
+      <div class="hero-pills"><span>✧ 10+ writing tones</span><span>✧ Meaning stays yours</span><span>✧ Powered by Gemini</span></div>
+    </section>
+
+    <section class="studio-wrap" id="studio">
+      <div class="section-heading">
+        <div><div class="section-kicker">THE WRITING STUDIO</div><h2>Let's find your tone</h2></div>
+        <span class="live-pill"><i></i> AI studio</span>
+      </div>
+
+      <div class="workspace">
+        <section class="panel input-panel">
+          <div class="panel-head"><div><span class="step-number">01</span><h3>Your original text</h3></div><button class="text-button" id="clearBtn">Clear all ↗</button></div>
+          <textarea id="inputText" maxlength="8000" placeholder="Write or paste your message here...&#10;&#10;A rough draft is perfectly fine. Let's make it sound like you."></textarea>
+          <div class="input-footer"><span id="wordCount">0 words · 0 characters</span><button class="sample-btn" id="sampleBtn">Try a sample text ✨</button></div>
+
+          <div class="settings-block">
+            <div class="setting-title"><span class="step-number">02</span><h3>Choose your vibe</h3></div>
+            <div class="tone-grid" id="toneGrid">
+              <button class="tone-option selected" data-tone="Professional"><span>✧</span> Professional</button>
+              <button class="tone-option" data-tone="Friendly"><span>♡</span> Friendly</button>
+              <button class="tone-option" data-tone="Casual"><span>☁</span> Casual</button>
+              <button class="tone-option" data-tone="Formal"><span>✦</span> Formal</button>
+              <button class="tone-option" data-tone="Polite"><span>❀</span> Polite</button>
+              <button class="tone-option" data-tone="Confident"><span>↗</span> Confident</button>
+              <button class="tone-option" data-tone="Persuasive"><span>✎</span> Persuasive</button>
+              <button class="tone-option" data-tone="Funny"><span>☻</span> Funny</button>
+              <button class="tone-option" data-tone="Romantic"><span>♡</span> Romantic</button>
+              <button class="tone-option" data-tone="Empathetic"><span>❋</span> Empathetic</button>
+            </div>
+            <div class="control-grid">
+              <label>Who are you talking to?
+                <select id="audience">
+                  <option>General audience</option><option>Teacher / Professor</option><option>Friend</option><option>Employer / Recruiter</option><option>Colleague</option><option>Customer</option><option>Family</option>
+                </select>
+              </label>
+              <label>How strong should it feel?
+                <select id="intensity"><option>Soft</option><option selected>Balanced</option><option>Strong</option>
+                </select>
+              </label>
+              <label class="full-control">Text length
+                <select id="length"><option>Keep similar length</option><option>Make it shorter</option><option>Make it more detailed</option></select>
+              </label>
+            </div>
+            <button class="primary-btn" id="transformBtn"><span>✦</span> Transform my text <span class="btn-arrow">→</span></button>
+            <p class="privacy-note">✧ Your API key stays on the backend. Avoid submitting sensitive personal information.</p>
+          </div>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-head"><div><span class="step-number">03</span><h3>Your transformed text</h3></div><span class="result-tag" id="resultTag">YOUR RESULT</span></div>
+          <div class="empty-state" id="emptyState"><div class="empty-orbit"><span>✧</span></div><h3>Your words are waiting</h3><p>Choose a tone and hit transform. Your new message will appear right here.</p><div class="empty-decoration">✦　♡　✧</div></div>
+          <div class="result-area hidden" id="resultArea">
+            <div class="result-toolbar"><span id="resultTone">Professional tone</span><div><button class="mini-btn" id="favoriteBtn" title="Save favourite">♡</button><button class="mini-btn" id="copyBtn" title="Copy">▢</button><button class="mini-btn" id="downloadBtn" title="Download">↓</button></div></div>
+            <div id="resultText" class="result-text" aria-live="polite"></div>
+            <div class="result-actions"><button class="secondary-btn" id="multiBtn">✧ Give me 3 versions</button><button class="secondary-btn" id="explainBtn">Why this tone? ⓘ</button></div>
+          </div>
+          <div class="multi-area hidden" id="multiArea"></div>
+          <div class="insight-box hidden" id="insightBox"><div class="insight-title">✧ A little AI insight</div><div id="insightText"></div></div>
+          <div class="output-bottom"><button class="tool-link" id="analyzeBtn">♡ Analyze emotion</button><button class="tool-link" id="suggestBtn">✎ Improve my writing</button></div>
+          <div class="loading hidden" id="loading"><div class="loader"></div><span>Finding just the right words...</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="feature-section" id="features">
+      <div class="section-kicker">MORE THAN A REWRITE</div><h2>A little help, at every step.</h2>
+      <p class="feature-intro">From finding the right feeling to polishing the final message.</p>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">♡</div><h3>Emotion insights</h3><p>Understand the feeling behind your message before you send it.</p></article>
+        <article class="feature-card"><div class="feature-icon">✧</div><h3>Three fresh versions</h3><p>Explore different ways to express the exact same thought.</p></article>
+        <article class="feature-card"><div class="feature-icon">✎</div><h3>Writing coach</h3><p>Get gentle suggestions to make your writing clearer and stronger.</p></article>
+        <article class="feature-card"><div class="feature-icon">☼</div><h3>Your personal library</h3><p>Keep your favourite transformations close, right in your browser.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">t</span><span>texttone<span class="brand-ai">.ai</span></span></a><span>Understand the emotion. Choose the tone. Transform the message.</span><span>Made with ✦</span></footer>
+
+  <div class="toast" id="toast"></div>
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="history-drawer" id="historyDrawer">
+    <div class="drawer-head"><div><div class="section-kicker">YOUR LIBRARY</div><h2>Recent history</h2></div><button class="icon-btn" id="historyClose">×</button></div>
+    <div id="historyList" class="history-list"><p class="muted">Your transformations will appear here.</p></div>
+    <div class="drawer-subhead">Your favourites</div><div id="favoritesList" class="history-list"></div><button class="clear-history" id="clearHistory">Clear history</button>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </div>
+</body>
+</html>
